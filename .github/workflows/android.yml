@@ -31,7 +31,7 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install numpy Pillow
       - run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi fonts-roboto
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@v4
         with: { packages: 'platforms;android-35 build-tools;35.0.0' }
       - uses: gradle/actions/setup-gradle@v4
 
