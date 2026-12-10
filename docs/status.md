@@ -7,6 +7,16 @@ Tested on **one** Galaxy Fit3 (SM-R390) on firmware **R390XXU0AZA3**; a second w
 
 Writing your own reply to a notification ([replies.md](replies.md)): **works on a watch (2026-11-02)**: the *Write reply* row is the first on every opening of the reply page, the keyboard opens (QWERTY and T9, layouts per language, language button) and replies sent on SMS and Signal reached the phone. Built and tested in the emulator (82 checks) and on the PC. Not yet confirmed: Polish letters arriving intact on the phone, the system language choosing the layout.
 
+## The BLE link and phone apps
+
+Seen on a second watch (2026-12-03, [issue #3](https://github.com/yksen/fit3-toolkit/issues/3)); details in [ble.md](ble.md).
+
+| What | State |
+|---|---|
+| A second phone app listens to what the watch sends to Galaxy Wearable (BLE, read only), Wearable still connected | watch |
+| An `.f3x` sends a text to a phone app without any notification (`send_reply_frame` with a reserved `seq_id`) | watch: used by two apps, Wearable does nothing visible |
+| A phone app sends a few bytes back to an `.f3x` (an ignored frame on service 25, found in RAM) | watch: no miss over a series, also with the screen off; a workaround |
+
 ## Hub, apps, installable apps
 
 | What | State |

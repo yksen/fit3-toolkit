@@ -545,3 +545,7 @@ address,name,kind,confidence,evidence
 0x200fafe0,system_language_id,data,verified,"byte: index 0..68 into the language-pack table 0x2c30d1ec (en = 1, pl = 16, pt_rBR = 45); 8, 18, 56, 61 are treated as right-to-left; set by 0x2c211c3c"
 0x2c30d1ec,language_file_names,data,verified,"69 pointers to the language_xx.res names, in language-id order"
 0x2c211c3c,set_language,func,verified,"(id <= 0x44): loads the language, stores the id in 0x200fafe0"
+0x2c234a58,ble_sap_write_handler,func,likely,"write handler of the BLE characteristic 63e30bad (service 0x1A1A): copies each write into a message for the accessory protocol (read in the code, issue #3)"
+0x2c24f584,ble_sap_msg_copy,func,likely,"copies a BLE write into a protocol message; called from 0x2c234a58 (read in the code, issue #3)"
+0x2c235afc,ble_msg_heap_decl,code,likely,"declares the Bluetooth stack message heap 0x2011e2f4-0x2011ee00 (read in the code, issue #3)"
+0x2011e2f4,ble_msg_heap,data,likely,"Bluetooth stack message heap, to 0x2011ee00; a frame written by the phone stays there about 5 s (measured on a watch, issue #3)"

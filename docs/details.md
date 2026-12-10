@@ -139,6 +139,7 @@ Tags: [code] = read in the decompilation only; [watch] = seen on a watch (the it
 - **A text that is not a quick reply** sent with `0x2c112f58(seq_id, text, len)` to a notice of our own phone app reached that app: Samsung's phone plugin handed it to the app's `RemoteInput`. [watch]
 - `0x2c0ecfba(buf, 1, type, key, &flag)` looks like the group lookup by the key at `+0x128`. [code]
 - **Limits:** the stock buffer holds about 100 characters; the length byte allows 255. A text that is not one of the phone app's own list was seen arriving once, for our own phone app, whose `RemoteInput` got it from Samsung's plugin (see above); for other apps it is **not known**.
+- **Without a notification, and back from the phone:** see [ble.md](ble.md) (the BLE link, a reserved `seq_id`, a frame kept in RAM). [watch]
 - **Fonts for typing** do not exist: the language packs carry subsets of Roboto made for the UI strings (`language_pl.res`: lower-case Polish letters are complete only in the 20, 24, 28 and 30 px fonts, no size has all nine capitals), and the watch-face fonts are ASCII only. [measured on the pulled files]
 
 ## 9. Not known
