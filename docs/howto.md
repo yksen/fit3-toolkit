@@ -110,6 +110,14 @@ When you are finished, build the **final package without them** and flash it las
 factory. The price: **to flash it again you need the serial service, which stock firmware offers only on the setup screen after a factory reset**, and nothing more can be installed from the PC. Apps already
 installed keep working. Flashing the genuine `stock-aza3.bin` also removes the patches (and our code). A package without the patches was built and validated but **has not been flashed**.
 
+**A middle way, tried on a second watch** (2026-11-22, [issue #3](https://github.com/yksen/fit3-toolkit/issues/3)): a package with only the second-client patch (`0x2c227f7a`), without `0x2c233820`. There is no option for it: it was built with a local change
+to `build_package.py`. A PC that was not paired could no longer connect (`WinError 10060`, with the phone off and on), while the phone that runs Galaxy Wearable could still install `.f3x` apps once it asked
+the watch to open the file service ([protocol.md](protocol.md#opening-the-service-on-request)). The PC can then no longer flash or install: a later flash needs a factory reset and the setup screen. Tried with one
+unknown device only; spoofing the phone's Bluetooth address was not considered.
+
+**Do not "Remove" the watch in Galaxy Wearable:** pairing it again needs a factory reset, which keeps the modified firmware but erases the installed `.f3x` apps. To fix a link, turn the phone's Bluetooth off
+and on, or use "Disconnect".
+
 ## 5. The very first flash: expect a factory reset
 
 On a watch that has only ever run Samsung's firmware, the serial service every tool here talks to is reachable only on the **setup screen shown after a factory reset**. So the first package must be flashed from

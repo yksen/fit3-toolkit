@@ -47,6 +47,17 @@ Writing your own reply to a notification ([replies.md](replies.md)): **works on 
 | Reply keyboard `KB_ORDER` (layouts in use, rewritten by the app) | emulator: `src/emu/test_kbd.py` (order, fallback, saved choice dropped, one layout). **Not tried on a watch** |
 | Package built by the adapter on the PC | PC: identical to `build_firmware.py` for the plain and the all-layouts loader; a language subset differs from it only in `KB_ORDER` (`android/tests`) |
 
+## Installing from a phone
+
+Seen on a second watch ([issue #3](https://github.com/yksen/fit3-toolkit/issues/3)).
+
+| What | State |
+|---|---|
+| A package with only the second-client patch (`0x2c227f7a`, local change to `build_package.py`): a PC that is not paired cannot connect, the phone still installs | watch (2026-11-22) |
+| Without `0x2c233820`, channel 29 refuses every connection some time after a reset or a flash | watch (2026-11-23 to 25) |
+| Asking the watch to open the file service through `/system/OtaTransferAgent`, then writing a `.f3x` over channel 29 ([protocol.md](protocol.md#opening-the-service-on-request)) | watch (2026-11-26): several installs in a row, no restart |
+| The same for a firmware package (`/user/ota/`) | **open** |
+
 ## Open
 
 - **Stock package from your own watch.** Tried 2026-12-10 on the author's watch with `f3_stock.py` (read-only, one `061`): `/user/ota/R390_WEB_FOTA.bin` does not exist. That watch had been flashed several times with our packages, so the update most likely removes the file after installing; a watch that was never flashed this way, or one that has downloaded an update through Galaxy Wearable but not installed it, is untested (hypothesis: the file is there until installed). Other file names under `/user/ota/` were not looked for. So this route does not give the stock package for a watch like the author's; the wizard takes a user-supplied file.
