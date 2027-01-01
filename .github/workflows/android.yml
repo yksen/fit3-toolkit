@@ -24,7 +24,7 @@ jobs:
     env:
       SIGN: ${{ github.event_name != 'pull_request' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: '21' }
       - uses: actions/setup-python@v7
@@ -107,7 +107,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { fetch-depth: 0 }          # the whole history and the tags: the changelog is the commits since the previous release
       - uses: actions/download-artifact@v8
         with: { name: dist, path: dist }
